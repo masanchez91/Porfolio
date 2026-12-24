@@ -87,5 +87,256 @@
     "title": "The Holy Code - Full Stack Developer & Technical Consultant",
     "description": "I transform ideas into successful digital products. I develop MVPs, web applications and offer technical consulting for startups and companies in Mexico and LATAM.",
     "keywords": "web development, MVP, web applications, technical consulting, full stack developer, React, Next.js, startup, Mexico, LATAM"
+  },
+  "station": {
+    "meta": {
+      "title": "Holy-Code · Station",
+      "description": "Holy-Code workstation: eleven products on a cassette shelf. Pick an MVP, read its card, and open the site once the link is verified."
+    },
+    "listName": "Holy-Code MVP catalog",
+    "brand": "HOLY-CODE®",
+    "tagline": "Eleven MVPs on one workstation. Pick a cassette and load it on the monitor.",
+    "online": "ONLINE",
+    "profile": "PROFILE",
+    "blog": "BLOG",
+    "loaded": "{count} MVPs LOADED",
+    "addressLabel": "Address of the active MVP",
+    "prev": "Previous MVP",
+    "next": "Next MVP",
+    "shelfLabel": "Cassette shelf",
+    "tagsLabel": "Focus",
+    "platformsLabel": "Platforms",
+    "posterAlt": "Poster for {title}",
+    "status": {
+      "LIVE": "LIVE",
+      "BETA": "BETA",
+      "COMING_SOON": "COMING SOON",
+      "PRIVATE": "PRIVATE"
+    },
+    "platformLabels": {
+      "Web": "Web",
+      "API": "API",
+      "Mobile": "Mobile",
+      "Desktop": "Desktop",
+      "Landing": "Landing"
+    },
+    "cta": {
+      "live": "OPEN SITE",
+      "beta": "OPEN BETA",
+      "comingSoon": "COMING SOON",
+      "private": "PRIVATE",
+      "pending": "LINK PENDING",
+      "newTab": "(opens in a new tab)"
+    },
+    "os": "HOLY-CODE OS v1.0",
+    "ticker": [
+      "Station online · 11 cassettes on the shelf",
+      "Public links are still being audited",
+      "Contact returns in a later phase"
+    ],
+    "clockLabel": "Local time",
+    "loading": "LOADING",
+    "close": "Close",
+    "legal": {
+      "navLabel": "Legal notices",
+      "rights": "All rights reserved.",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "privacyTitle": "Privacy notice · Holy-Code",
+      "privacyDescription": "How Holy-Code handles information on this station.",
+      "privacyHeading": "Privacy notice",
+      "privacyBody": [
+        "This station is the portfolio of Mauro Sánchez, Holy-Code. This version has no user accounts, contact forms, or analytics tools.",
+        "The site stores a temporary session mark in the browser for the channel-change transition. That mark is cleared when the page change finishes.",
+        "Links to LinkedIn, GitHub, and each MVP site open external services with their own policies.",
+        "If you write to mauro@holy-code.com, the message is used only to reply to you.",
+        "You can ask to access, correct, or delete an email you sent us by writing to the same address."
+      ],
+      "termsTitle": "Terms · Holy-Code",
+      "termsDescription": "Terms of use for the Holy-Code station.",
+      "termsHeading": "Terms of use",
+      "termsBody": [
+        "The content of this station, including text, design, and cassettes, belongs to Holy-Code and Mauro Sánchez.",
+        "You may browse the shelf and open product files. Each MVP site has its own terms.",
+        "Public links turn on once the address is verified. Until then the file marks the link as pending.",
+        "Holy-Code may update this station, the catalog, and these notices without prior notice."
+      ],
+      "back": "Back to the shelf"
+    },
+    "workPanel": {
+      "close": "Close",
+      "backToShelf": "Back to shelf",
+      "prevProject": "Previous project",
+      "nextProject": "Next project",
+      "prevSlide": "Previous slide",
+      "nextSlide": "Next slide",
+      "simulated": "Simulated view · screenshots pending",
+      "openTape": "PLAY CASSETTE",
+      "openTapeHint": "Click the front cassette or press Enter to open the case file",
+      "metaProduct": "Product",
+      "metaCode": "Code",
+      "metaStatus": "Status",
+      "browserLabel": "Simulated MVP browser",
+      "browserSecure": "HTTPS sim.",
+      "sectionLead": "MVP case file inside the station, with typographic stand-ins until real screenshots land.",
+      "slides": {
+        "overview": "Overview",
+        "interface": "Interface",
+        "stack": "Stack"
+      }
+    },
+    "profilePanel": {
+      "kicker": "PROFILE",
+      "metaTitle": "Profile · Holy-Code",
+      "metaDescription": "Profile of Mauro Sánchez: Tech Lead, Full Stack Engineer, and Indie Creator behind Holy-Code.",
+      "name": "Mauro Sánchez",
+      "role": "Tech Lead, Full Stack Engineer & Indie Creator",
+      "bio": "Tech Lead and Full Stack Engineer with more than 10 years of experience building digital products, from MVPs to platforms in production.",
+      "photoAlt": "Portrait of Mauro Sánchez",
+      "home": "HOME",
+      "productsTitle": "[Products]",
+      "focusTitle": "[Focus]",
+      "focus": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Astro",
+        "Node.js",
+        "Product vision",
+        "Technical leadership"
+      ],
+      "historyTitle": "[History]",
+      "history": [
+        { "role": "Rablo", "years": "2025–Now" },
+        { "role": "Kobro", "years": "2023–2025" },
+        { "role": "CompuSoluciones", "years": "2018–2023" },
+        { "role": "Sustam", "years": "2016–2018" },
+        { "role": "Universidad Lamar", "years": "2014–2016" },
+        { "role": "Hospital San Javier", "years": "2014" }
+      ],
+      "socialsTitle": "[Socials]",
+      "links": [
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/mesanchez91"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/masanchez91"
+        }
+      ]
+    },
+    "mvps": {
+      "mvp-01": {
+        "title": "Qantus",
+        "category": "SaaS / B2B",
+        "summary": "A fast platform to create, manage, and send professional quotes in minutes.",
+        "tags": [
+          "SaaS",
+          "Web app",
+          "B2B"
+        ]
+      },
+      "mvp-02": {
+        "title": "Malu",
+        "category": "PropTech",
+        "summary": "Day-to-day condo operations: fees, amenity bookings, residents, and notices.",
+        "tags": [
+          "PropTech",
+          "Dashboard",
+          "Cloud"
+        ]
+      },
+      "mvp-03": {
+        "title": "MealMate",
+        "category": "Lifestyle",
+        "summary": "A lifestyle companion focused on habits, food, and daily organization.",
+        "tags": [
+          "Lifestyle",
+          "Mobile-first",
+          "UX"
+        ]
+      },
+      "mvp-04": {
+        "title": "RunTerritory",
+        "category": "Game / Fitness",
+        "summary": "An interactive game where you run to capture and defend territories on the map.",
+        "tags": [
+          "Geo",
+          "Gamification",
+          "Interactive"
+        ]
+      },
+      "mvp-05": {
+        "title": "WeekFlow",
+        "category": "Productivity",
+        "summary": "A visual tool for time management and frictionless weekly planning.",
+        "tags": [
+          "Productivity",
+          "Planner",
+          "Web app"
+        ]
+      },
+      "mvp-06": {
+        "title": "Quiniela King",
+        "category": "Sports / Web",
+        "summary": "A platform to organize, run, and compete in real-time sports pools.",
+        "tags": [
+          "Real-time",
+          "Sports",
+          "Web app"
+        ]
+      },
+      "mvp-07": {
+        "title": "Chambitas",
+        "category": "Marketplace / B2B",
+        "summary": "A platform to hire general services, find operational work, and give recruiting firms a shared database.",
+        "tags": [
+          "Marketplace",
+          "B2B",
+          "Database"
+        ]
+      },
+      "mvp-08": {
+        "title": "MAU",
+        "category": "SaaS / Fitness",
+        "summary": "Gym management software for memberships, access, and payments.",
+        "tags": [
+          "SaaS",
+          "Admin",
+          "Fitness"
+        ]
+      },
+      "mvp-09": {
+        "title": "HolyPos",
+        "category": "Retail / POS",
+        "summary": "A fast, adaptable point-of-sale system for sales and inventory.",
+        "tags": [
+          "POS",
+          "Retail",
+          "Inventory"
+        ]
+      },
+      "mvp-10": {
+        "title": "Rentara",
+        "category": "PropTech",
+        "summary": "Rental property management: contracts, owners, tenants, and deposit tracking.",
+        "tags": [
+          "PropTech",
+          "Billing",
+          "SaaS"
+        ]
+      },
+      "mvp-11": {
+        "title": "Notify",
+        "category": "Automation",
+        "summary": "An automated payment-reminder engine over WhatsApp and email for any business.",
+        "tags": [
+          "Automation",
+          "Notifications",
+          "B2B"
+        ]
+      }
+    }
   }
-} 
+}
