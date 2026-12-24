@@ -1,7 +1,6 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import SectionContainer from "@/components/SectionContainer.astro";
-import { isLocale, localePath, SUPPORTED_LOCALES, type Locale } from "@/i18n/site";
+import StationLayout from "@/layouts/StationLayout.astro"
+import { isLocale, localePath, SUPPORTED_LOCALES, type Locale } from "@/i18n/site"
 
 export async function getStaticPaths() {
   return SUPPORTED_LOCALES.map((lang) => ({ params: { lang } }))
@@ -9,35 +8,22 @@ export async function getStaticPaths() {
 
 const langParam = Astro.params.lang
 if (!isLocale(langParam)) {
-  return Astro.redirect("/es/404", 302)
+  return Astro.redirect("/es/", 302)
 }
+
 const lang = langParam as Locale
+const title = lang === "en" ? "Tape not found · Holy-Code" : "Cinta no encontrada · Holy-Code"
+const description =
+  lang === "en" ? "This tape is not on the shelf." : "Esta cinta no está en el estante."
 ---
 
-<Layout
-  lang={lang}
-  title={lang === "en" ? "404 - Page not found | The Holy Code" : "404 - Página no encontrada | The Holy Code"}
-  description={lang === "en" ? "The page you are looking for does not exist." : "La página que buscas no existe."}
->
-  <main class="px-4">
-    <SectionContainer class="py-16 md:py-36">
-      <div class="max-w-4xl mx-auto text-center">
-        <h1 class="font-heading text-8xl md:text-9xl font-bold text-holy-action/20 mb-4">404</h1>
-        <h2 class="font-heading text-3xl md:text-4xl font-bold text-holy-text-primary mb-6">
-          {lang === "en" ? "Page not found" : "Página no encontrada"}
-        </h2>
-        <p class="text-xl text-holy-text-secondary leading-relaxed max-w-2xl mx-auto mb-8">
-          {lang === "en"
-            ? "This page does not exist, was moved, or is no longer available."
-            : "Esta página no existe, fue movida o ya no está disponible."}
-        </p>
-        <a
-          href={localePath(lang, "/")}
-          class="inline-flex items-center gap-2 px-6 py-3 bg-holy-action hover:bg-holy-action/90 text-holy-text-primary rounded-full font-semibold transition-all duration-300 hover:scale-105"
-        >
-          {lang === "en" ? "Back to home" : "Volver al inicio"}
-        </a>
-      </div>
-    </SectionContainer>
+<StationLayout lang={lang} title={title} description={description} itemList={{ "@type": "ItemList", name: title, numberOfItems: 0, itemListElement: [] }}>
+  <main class="relative z-10 flex min-h-dvh flex-col items-center justify-center px-6 text-center font-station text-[#F4F4F5]">
+    <p class="font-vhs text-xs tracking-[0.2em] text-[#A1A1AA]">404</p>
+    <h1 class="mt-3 text-3xl font-semibold">{lang === "en" ? "Tape not found" : "Cinta no encontrada"}</h1>
+    <p class="mt-3 max-w-md text-sm text-[#A1A1AA]">{description}</p>
+    <a href={localePath(lang, "/")} class="mt-6 font-vhs text-xs tracking-[0.16em] text-[#F4F4F5]">
+      {lang === "en" ? "BACK TO THE SHELF" : "VOLVER AL ESTANTE"}
+    </a>
   </main>
-</Layout>
+</StationLayout>

@@ -18,6 +18,8 @@ export default {
 			fontFamily: {
 				'heading': ['Poppins', 'system-ui', 'sans-serif'],
 				'body': ['Inter', 'system-ui', 'sans-serif'],
+				'station': ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+				'vhs': ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
 			},
 			fontSize: {
 				'hero': ['48px', { lineHeight: '1.1' }],
