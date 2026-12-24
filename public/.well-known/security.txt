@@ -1,0 +1,4 @@
+Contact: mailto:mauro@holy-code.com
+Expires: 2027-12-23T23:59:59.000Z
+Preferred-Languages: es, en
+Canonical: https://holy-code.com/.well-known/security.txt

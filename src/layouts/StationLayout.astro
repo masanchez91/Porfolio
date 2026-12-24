@@ -74,13 +74,7 @@ const schema = {
     <meta name="twitter:image" content={imageURL.href} />
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    <script is:inline>
-      try {
-        if (sessionStorage.getItem("holy-channel") === "1") {
-          document.documentElement.classList.add("channel-tune", "channel-in")
-        }
-      } catch (e) {}
-    </script>
+    <script is:inline src="/js/station-boot.js"></script>
   </head>
   <body>
     <canvas class="station-pixels" aria-hidden="true"></canvas>
@@ -97,86 +91,8 @@ const schema = {
       <div class="channel-track"></div>
     </div>
     <slot />
-    <script is:inline>
-      (function () {
-        var canvas = document.querySelector(".station-pixels")
-        if (!canvas || !canvas.getContext) return
-        var ctx = canvas.getContext("2d", { alpha: false })
-        if (!ctx) return
-        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        var width = 960
-        var height = 540
-        var image = ctx.createImageData(width, height)
-        var data = image.data
-        var timer = 0
-
-        function paint() {
-          var i = 0
-          for (var y = 0; y < height; y++) {
-            var band = y % 2 === 0 ? 1 : 0
-            for (var x = 0; x < width; x++) {
-              var n = 16 + ((Math.random() * 7) | 0) + band
-              if (((x + y) & 7) === 0) n += 2
-              data[i] = n
-              data[i + 1] = n
-              data[i + 2] = n + 1
-              data[i + 3] = 255
-              i += 4
-            }
-          }
-          ctx.putImageData(image, 0, 0)
-        }
-
-        canvas.width = width
-        canvas.height = height
-        paint()
-        if (!reduced) {
-          timer = window.setInterval(paint, 420)
-        }
-        window.addEventListener("pagehide", function () {
-          window.clearInterval(timer)
-        })
-      })()
-    </script>
-    <script is:inline>
-      (function () {
-        var root = document.documentElement
-        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-
-        function clearTune() {
-          root.classList.remove("channel-in")
-          try { sessionStorage.removeItem("holy-channel") } catch (e) {}
-          window.setTimeout(function () {
-            root.classList.remove("channel-tune")
-          }, 80)
-        }
-
-        if (root.classList.contains("channel-in")) {
-          if (reduced) clearTune()
-          else window.setTimeout(clearTune, 640)
-        }
-
-        document.addEventListener("click", function (event) {
-          var link = event.target instanceof Element ? event.target.closest("a[data-channel]") : null
-          if (!link || event.defaultPrevented) return
-          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
-          var url = new URL(link.href, window.location.href)
-          if (url.origin !== window.location.origin) return
-          if (url.pathname === window.location.pathname) return
-          event.preventDefault()
-          if (reduced) {
-            window.location.href = link.href
-            return
-          }
-          if (root.classList.contains("channel-out")) return
-          root.classList.add("channel-out")
-          try { sessionStorage.setItem("holy-channel", "1") } catch (e) {}
-          window.setTimeout(function () {
-            window.location.href = link.href
-          }, 680)
-        })
-      })()
-    </script>
+    <script is:inline src="/js/station-pixels.js"></script>
+    <script is:inline src="/js/station-channel.js"></script>
   </body>
 </html>
 
