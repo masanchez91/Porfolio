@@ -55,6 +55,11 @@ export default defineConfig({
   vite: {
     optimizeDeps: {
       include: ['@astrojs/mdx']
+    },
+    build: {
+      assetsInlineLimit: (filePath) => {
+        if (/\.(woff2?|ttf|otf|eot)$/i.test(filePath)) return false
+      }
     }
   }
 })
