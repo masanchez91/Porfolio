@@ -23,6 +23,11 @@ export default defineConfig({
   ],
   output: 'static',
   site: 'https://holy-code.com/',
+  image: {
+    service: {
+      entrypoint: 'astro/assets/services/noop'
+    }
+  },
   trailingSlash: 'ignore',
   build: {
     format: 'directory'
@@ -45,7 +50,7 @@ export default defineConfig({
   },
   server: {
     port: 3000,
-    host: true
+    host: false
   },
   vite: {
     optimizeDeps: {
