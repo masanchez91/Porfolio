@@ -1,0 +1,40 @@
+---
+import StationLayout from "@/layouts/StationLayout.astro"
+import ProfileStation from "@/components/ProfileStation.tsx"
+import { buildItemList } from "@/data/mvps"
+import { buildCassettes, getStationCopy, getStationUi } from "@/i18n/station"
+import { isLocale, SUPPORTED_LOCALES, type Locale } from "@/i18n/site"
+
+export async function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({ params: { lang } }))
+}
+
+const langParam = Astro.params.lang
+if (!isLocale(langParam)) {
+  return Astro.redirect("/es/profile/")
+}
+
+const lang = langParam as Locale
+const copy = getStationCopy(lang)
+const mvps = buildCassettes(lang)
+const itemList = buildItemList(mvps, copy.listName)
+const other = lang === "es" ? "en" : "es"
+const ui = getStationUi(lang)
+---
+
+<StationLayout
+  lang={lang}
+  title={copy.profilePanel.metaTitle}
+  description={copy.profilePanel.metaDescription}
+  itemList={itemList}
+>
+  <ProfileStation
+    client:load
+    locale={lang}
+    copy={ui}
+    products={mvps.map((mvp) => mvp.title)}
+    homeHref={`/${lang}/`}
+    localeSwitchHref={`/${other}/profile/`}
+    localeSwitchLabel={other === "en" ? "EN" : "ES"}
+  />
+</StationLayout>

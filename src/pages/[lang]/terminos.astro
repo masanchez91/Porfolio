@@ -1,0 +1,34 @@
+---
+import StationLayout from "@/layouts/StationLayout.astro"
+import { buildItemList } from "@/data/mvps"
+import { buildCassettes, getStationCopy } from "@/i18n/station"
+import { isLocale, SUPPORTED_LOCALES, type Locale } from "@/i18n/site"
+
+export async function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({ params: { lang } }))
+}
+
+const langParam = Astro.params.lang
+if (!isLocale(langParam)) {
+  return Astro.redirect("/es/terminos/")
+}
+
+const lang = langParam as Locale
+const copy = getStationCopy(lang)
+const mvps = buildCassettes(lang)
+const itemList = buildItemList(mvps, copy.listName)
+const legal = copy.legal
+---
+
+<StationLayout lang={lang} title={legal.termsTitle} description={legal.termsDescription} itemList={itemList}>
+  <div class="legal-page font-station">
+    <main>
+      <p class="font-vhs text-xs tracking-[0.2em] text-[#A1A1AA]">HOLY-CODE</p>
+      <h1>{legal.termsHeading}</h1>
+      {legal.termsBody.map((paragraph) => <p>{paragraph}</p>)}
+      <p>
+        <a href={`/${lang}/`}>{legal.back}</a>
+      </p>
+    </main>
+  </div>
+</StationLayout>
